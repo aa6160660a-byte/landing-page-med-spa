@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Med Spa Lead-to-Patient System | Meta Ads + Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F5;
+    --warm-white: #FFFFFF;
+    --ink: #1A1714;
+    --ink-soft: #3D3935;
+    --ink-muted: #6B6560;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #A07840;
+    --blush: #F0EAE2;
+    --border: #E8E2DA;
+    --section-pad: clamp(64px, 10vw, 120px);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px clamp(20px, 5vw, 60px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .nav-logo span { color: var(--gold-dark); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--ink-soft); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px clamp(20px, 5vw, 60px) 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 700px;
+    max-height: 700px;
+    background: radial-gradient(ellipse, var(--gold-light) 0%, transparent 70%);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 5%;
+    left: -5%;
+    width: 40vw;
+    height: 40vw;
+    max-width: 500px;
+    max-height: 500px;
+    background: radial-gradient(ellipse, var(--blush) 0%, transparent 70%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 780px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blush);
+    border: 1px solid var(--gold-light);
+    color: var(--gold-dark);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold-dark);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 580px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .hero-bullets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .hero-bullet {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .hero-bullet::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--ink-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,23,20,0.2);
+  }
+  .btn-primary .arrow {
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .trust-line {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PROBLEM STATEMENT ── */
+  .problem-bar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px clamp(20px, 5vw, 60px);
+    text-align: center;
+  }
+  .problem-bar p {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    opacity: 0.92;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .problem-bar span { color: var(--gold); font-style: normal; }
+
+  /* ── SECTIONS SHARED ── */
+  section {
+    padding: var(--section-pad) clamp(20px, 5vw, 60px);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .lead {
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 620px;
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .problem {
+    background: var(--warm-white);
+  }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .problem-visual {
+    position: relative;
+  }
+  .funnel-diagram {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 28px;
+    position: relative;
+  }
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .funnel-step:last-child { border-bottom: none; }
+  .funnel-step.leak {
+    background: rgba(201,169,110,0.08);
+    margin: 0 -28px;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--gold-light);
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step-num.ok { background: var(--blush); color: var(--ink); }
+  .step-num.bad { background: var(--gold-light); color: var(--gold-dark); }
+  .step-text { font-size: 0.9rem; color: var(--ink-soft); }
+  .step-text strong { color: var(--ink); display: block; font-size: 0.95rem; }
+  .leak-label {
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--gold);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px 0 0 3px;
+  }
+
+  /* ── CORE INSIGHT ── */
+  .insight {
+    background: var(--cream);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .insight-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .insight-quote {
+    border-left: 3px solid var(--gold);
+    padding-left: 28px;
+    margin: 40px 0;
+  }
+  .insight-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .cost-callout {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 36px 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .cost-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .cost-text {
+    font-size: 0.95rem;
+    color: rgba(250,248,245,0.75);
+    line-height: 1.65;
+    max-width: 420px;
+  }
+  .cost-text strong { color: var(--cream); }
+
+  /* ── WHAT WE DELIVER ── */
+  .deliver {
+    background: var(--warm-white);
+  }
+  .deliver-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .deliver-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .deliver-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .deliver-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+  }
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .deliver-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+  .deliver-card p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .process {
+    background: var(--cream);
+  }
+  .process-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .process-steps {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .process-step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .process-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .process-step:last-child { border-bottom: none; }
+  .step-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 4px;
+  }
+  .step-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .step-days {
+    font-size: 0.68rem;
+    color: var(--gold-dark);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .step-content h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+  }
+  .step-content p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .step-highlight {
+    display: inline-block;
+    background: var(--blush);
+    border: 1px solid var(--gold-light);
+    color: var(--gold-dark);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-top: 10px;
+  }
+
+  /* ── GUARANTEE ── */
+  .guarantee {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .guarantee-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .guarantee-inner .section-label { color: var(--gold); }
+  .guarantee-inner h2 { color: var(--cream); margin-bottom: 24px; }
+  .guarantee-inner h2 em { color: var(--gold); }
+  .guarantee-body {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    color: rgba(250,248,245,0.75);
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+  .guarantee-body strong { color: var(--cream); }
+  .guarantee-definition {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 8px;
+    padding: 24px 32px;
+    text-align: left;
+    margin-bottom: 40px;
+  }
+  .guarantee-definition p {
+    font-size: 0.85rem;
+    color: rgba(250,248,245,0.65);
+    line-height: 1.7;
+  }
+  .guarantee-definition strong { color: var(--gold-light); }
+
+  .btn-primary-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 16px 36px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary-light:hover {
+    background: var(--gold-dark);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  /* ── FOR WHO ── */
+  .fit {
+    background: var(--warm-white);
+  }
+  .fit-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .fit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 48px;
+  }
+  .fit-col h3 {
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .fit-col.yes h3 { border-color: var(--gold); color: var(--gold-dark); }
+  .fit-col.no h3 { border-color: var(--border); color: var(--ink-muted); }
+  .fit-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .fit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .fit-list li::before {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+  .fit-col.yes .fit-list li::before { content: '✦'; color: var(--gold); }
+  .fit-col.no .fit-list li::before { content: '✕'; color: var(--ink-muted); }
+
+  /* ── RESULTS PLACEHOLDER ── */
+  .results {
+    background: var(--cream);
+  }
+  .results-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .result-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  }
+  .result-card.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 180px;
+    border-style: dashed;
+  }
+  .result-card.placeholder::before { display: none; }
+  .result-stat {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: var(--gold-dark);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .result-label {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .placeholder-text {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .coming-soon {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--gold-dark);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    background: var(--warm-white);
+  }
+  .faq-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .faq-list {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 22px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--gold-dark); }
+  .faq-chevron {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s, border-color 0.2s;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg);
+    border-color: var(--gold);
+    color: var(--gold-dark);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .faq-answer-inner {
+    padding: 0 0 22px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--cream);
+    text-align: center;
+  }
+  .final-cta-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .final-cta h2 {
+    margin-bottom: 16px;
+  }
+  .final-cta h2 em { color: var(--gold-dark); }
+  .final-cta .lead {
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+  .cta-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .form-note {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(250,248,245,0.5);
+    padding: 28px clamp(20px, 5vw, 60px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.8rem;
+  }
+  footer .nav-logo { color: rgba(250,248,245,0.7); }
+  footer .nav-logo span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+    .fit-grid { grid-template-columns: 1fr; gap: 32px; }
+    .cost-callout { flex-direction: column; gap: 16px; padding: 28px 24px; }
+    .process-step { grid-template-columns: 60px 1fr; gap: 16px; }
+    .step-circle { width: 38px; height: 38px; font-size: 0.9rem; }
+    .hero-bullets { flex-direction: column; gap: 8px; }
+    .guarantee-definition { padding: 20px; }
+    nav { padding: 16px 20px; }
+    .nav-logo { font-size: 0.95rem; }
+    .nav-cta { padding: 8px 16px; font-size: 0.8rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .deliver-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .cost-number { font-size: 2.2rem; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Patient<span>Flow</span></div>
+  <a href="#audit" class="nav-cta">Get Free Audit →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Meta Ads + Automation for Med Spas</div>
+    <h1>Turn med spa leads into <em>booked consultations.</em></h1>
+    <p class="hero-sub">We don't fill pipelines. We fill calendars. A complete lead-to-patient system for owner-operated med spas and aesthetic clinics that want more booked patients, fewer no-shows, and a cleaner path from lead to revenue.</p>
+    <div class="hero-bullets">
+      <span class="hero-bullet">More booked consultations</span>
+      <span class="hero-bullet">60-second automated follow-up</span>
+      <span class="hero-bullet">Less wasted ad spend</span>
+      <span class="hero-bullet">Plain English reporting</span>
+    </div>
+    <div class="cta-group">
+      <a href="#audit" class="btn-primary">Get My Free Lead-to-Patient Audit <span class="arrow">→</span></a>
+      <span class="trust-line">Built exclusively for owner-operated med spas and aesthetic clinics.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM BAR -->
+<div class="problem-bar">
+  <p>Most med spas don't have a lead problem. They have a <span>follow-up problem.</span></p>
+</div>
+
+<!-- PROBLEM SECTION -->
+<section class="problem">
+  <div class="problem-grid">
+    <div class="problem-content fade-up">
+      <div class="section-label">The Real Leak</div>
+      <h2>Your leads aren't bad. They're being abandoned.</h2>
+      <p class="lead" style="margin-bottom: 20px;">Leads come in from your ads. Responses slow down. Appointments aren't confirmed fast enough. And your clinic pays for traffic that never turns into a patient.</p>
+      <p class="lead">The front desk sees the inquiry hours later. One call goes out, one text maybe. No reply. The lead gets filed under "not interested." But they were interested — they just got contacted too late, too infrequently, by the wrong process.</p>
+    </div>
+    <div class="problem-visual fade-up">
+      <div class="funnel-diagram">
+        <div class="funnel-step">
+          <div class="step-num ok">1</div>
+          <div class="step-text"><strong>Lead fills out your form</strong>Intent is high. They want this.</div>
+        </div>
+        <div class="funnel-step leak">
+          <div class="step-num bad">2</div>
+          <div class="step-text"><strong>Nobody responds for hours</strong>They move on. Book elsewhere. Go cold.</div>
+          <div class="leak-label">The Leak</div>
+        </div>
+        <div class="funnel-step leak">
+          <div class="step-num bad">3</div>
+          <div class="step-text"><strong>One call. No answer. Done.</strong>No follow-up system. Lead abandoned.</div>
+          <div class="leak-label">The Leak</div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-num ok">4</div>
+          <div class="step-text"><strong>You blame the ads</strong>But the ads worked. The system failed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT / COST -->
+<section style="background: var(--cream); padding: var(--section-pad) clamp(20px, 5vw, 60px);">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="fade-up">
+      <div class="section-label">What It's Actually Costing You</div>
+      <h2>You already paid for those leads.</h2>
+    </div>
+    <div class="insight-quote fade-up">
+      <p>"The lead didn't go cold. It got abandoned. And every abandoned lead is revenue that's already been paid for — twice."</p>
+    </div>
+    <div class="cost-callout fade-up">
+      <div class="cost-number">$3K–$10K</div>
+      <div class="cost-text">
+        <strong>Lost in treatment revenue every month</strong> — before you count repeat visits, memberships, or lifetime value. A conservative med spa with 50 leads and a 30% booking rate, improving to 45% with faster follow-up, recovers 7–8 consultations. At a $1,000 average ticket: that's real money sitting in your inbox, unanswered.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DELIVER -->
+<section class="deliver">
+  <div class="deliver-inner">
+    <div class="fade-up">
+      <div class="section-label">What We Fix</div>
+      <h2>The complete system from stranger to seated patient.</h2>
+      <p class="lead">We don't just run ads. We build the entire path — from the moment someone sees your ad to the moment they're confirmed in your chair.</p>
+    </div>
+    <div class="deliver-grid">
+      <div class="deliver-card fade-up">
+        <span class="card-icon">🎯</span>
+        <h3>Meta Ads That Attract the Right Leads</h3>
+        <p>Targeted campaigns built around your specific treatments, local market, and ideal patient profile. HIPAA-conscious targeting that keeps your account safe and your leads qualified.</p>
+      </div>
+      <div class="deliver-card fade-up">
+        <span class="card-icon">⚡</span>
+        <h3>60-Second Automated Follow-Up</h3>
+        <p>The moment a lead fills your form, they receive an automatic response — day or night, whether your front desk is free or not. Speed-to-lead is the single biggest lever in your conversion rate.</p>
+      </div>
+      <div class="deliver-card fade-up">
+        <span class="card-icon">📅</span>
+        <h3>Consultation Booking System</h3>
+        <p>Multi-step SMS and email sequences that move leads from interest to confirmed appointment. Reminders 24 hours before. Re-engagement for no-shows. The system owns the follow-up so your team doesn't have to.</p>
+      </div>
+      <div class="deliver-card fade-up">
+        <span class="card-icon">📊</span>
+        <h3>Plain English Reporting</h3>
+        <p>Not a dashboard full of numbers. Every week: here's what happened, here's what it means, here's what we're doing about it. You know exactly what your marketing is producing — in language that makes sense.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="fade-up">
+      <div class="section-label">The Process</div>
+      <h2>Full system built and live in 14 days.</h2>
+      <p class="lead">First booked consultations within 30 days of launch.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-marker">
+          <div class="step-circle">1</div>
+          <div class="step-days">Days 1–2</div>
+        </div>
+        <div class="step-content">
+          <h3>Onboarding & Business Audit</h3>
+          <p>Before touching a single ad, we go deep on your business — your top treatments, ideal patient profile, average consultation value, current booking process, and biggest drop-off point. We build the system around your actual clinic, not a generic template. This is also where we identify exactly where your leads are leaking right now.</p>
+          <span class="step-highlight">Structured intake — no guessing, no generic setup</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-marker">
+          <div class="step-circle">2</div>
+          <div class="step-days">Days 3–5</div>
+        </div>
+        <div class="step-content">
+          <h3>Offer & Funnel Setup</h3>
+          <p>We build or refine your lead capture funnel — a clean landing page connected to a form that captures name, number, and treatment interest. We match the offer to what converts in your market: free consultation, discounted first treatment, or a specific service intro. This is what every ad sends people to.</p>
+          <span class="step-highlight">No wasted ad spend on weak landing pages</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-marker">
+          <div class="step-circle">3</div>
+          <div class="step-days">Days 4–7</div>
+        </div>
+        <div class="step-content">
+          <h3>Automation Build in GoHighLevel</h3>
+          <p>The moment a lead fills your form, the system responds within 60 seconds — automatically. SMS and email follow-up sequences run for 3–7 days if they don't confirm. Appointment reminders go out 24 hours before. No-shows receive re-engagement messages. Your front desk handles patients. The system handles leads.</p>
+          <span class="step-highlight">60-second response — day or night</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-marker">
+          <div class="step-circle">4</div>
+          <div class="step-days">Days 7–10</div>
+        </div>
+        <div class="step-content">
+          <h3>Meta Ad Campaign Launch</h3>
+          <p>Two to three creatives targeting your local area — before/after content, social proof, or direct problem-solution angles. All campaigns are built within Meta's health and wellness advertising guidelines to protect your account. We launch, watch the data, and let the algorithm start learning.</p>
+          <span class="step-highlight">HIPAA-conscious targeting — account protected</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-marker">
+          <div class="step-circle">5</div>
+          <div class="step-days">Days 10–30</div>
+        </div>
+        <div class="step-content">
+          <h3>Monitoring, Optimisation & Reporting</h3>
+          <p>We watch cost per lead, lead quality, show rate, and booking rate daily. We kill what isn't working. We scale what is. Every week you receive a plain English update — not a dashboard. Just: here's what happened, here's what it means, here's what we're doing about it.</p>
+          <span class="step-highlight">Weekly plain English updates — no dashboards</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-marker">
+          <div class="step-circle">6</div>
+          <div class="step-days">Day 30</div>
+        </div>
+        <div class="step-content">
+          <h3>Results Review & Month Two Plan</h3>
+          <p>We sit down on Zoom, walk through results against the 15–25 consultation target, and map out month two. If we've delivered — this conversation is about scaling. If we haven't — the guarantee kicks in. Either way, you know exactly where every dollar went and what it produced.</p>
+          <span class="step-highlight">Transparent results — no spin, no vague reporting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee" id="guarantee">
+  <div class="guarantee-inner fade-up">
+    <div class="section-label">Our Guarantee</div>
+    <h2>15 booked consultations in 30 days, <em>or we keep working for free.</em></h2>
+    <p class="guarantee-body">
+      If we don't generate at least <strong>15 booked qualified patient consultations</strong> in your first 30 days — you pay nothing for month two until we do. We keep working, at our cost, until we hit the number we promised you.<br><br>
+      Your ad spend goes directly to Meta and is separate from this guarantee — the ads need to keep running because that's what generates the leads we're optimising. But our time, our work, and our management — that's on us until we deliver.
+    </p>
+    <div class="guarantee-definition">
+      <p><strong>How we define a booked qualified consultation:</strong> A lead who fills the form, is contacted through the automated system, and confirms an appointment date and time. No-shows after confirmation still count as booked — because the system did its job. We don't control whether someone shows up on the day. We control whether they committed.</p>
+    </div>
+    <a href="#audit" class="btn-primary-light">Get My Free Lead-to-Patient Audit <span>→</span></a>
+  </div>
+</section>
+
+<!-- RESULTS PLACEHOLDER -->
+<section class="results">
+  <div class="results-inner">
+    <div class="fade-up">
+      <div class="section-label">Results</div>
+      <h2>Built to produce numbers that matter.</h2>
+      <p class="lead">We measure one thing: patients in chairs. Here's what the system is designed to move.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card fade-up">
+        <div class="result-stat">15–25</div>
+        <div class="result-label">Booked qualified consultations targeted per month, per client</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-stat">60s</div>
+        <div class="result-label">Maximum lead response time — automated, around the clock</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-stat">14</div>
+        <div class="result-label">Days from kickoff to full system live and running</div>
+      </div>
+      <div class="result-card placeholder fade-up">
+        <span class="coming-soon">Case Studies</span>
+        <p class="placeholder-text">Client results coming soon. We're in early access — reach out to discuss what this system can do for your specific clinic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="fit">
+  <div class="fit-inner">
+    <div class="fade-up">
+      <div class="section-label">Is This a Fit?</div>
+      <h2>This is built for a specific type of owner.</h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col yes fade-up">
+        <h3>✦ This is for you if</h3>
+        <ul class="fit-list">
+          <li>You're an owner-operated med spa or aesthetic clinic in the US</li>
+          <li>Your calendar has gaps you can't consistently fill</li>
+          <li>You're getting leads but they're not converting or showing up</li>
+          <li>You've been burned by agencies that reported clicks instead of patients</li>
+          <li>You want to see exactly where every dollar goes</li>
+          <li>You're willing to invest real ad spend — minimum $50/day — and commit to the onboarding process</li>
+        </ul>
+      </div>
+      <div class="fit-col no fade-up">
+        <h3>✕ This is not for you if</h3>
+        <ul class="fit-list">
+          <li>You want brand awareness, follower counts, or visibility — not revenue</li>
+          <li>You're not willing to allocate a minimum ad budget to fund the system</li>
+          <li>You want to be completely hands-off during onboarding — we need your input to build this around your clinic</li>
+          <li>You've already decided marketing can't work — no system will overcome that belief</li>
+          <li>You're a multi-location corporate chain — this offer is built for owners still close to their business</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="fade-up">
+      <div class="section-label">Questions</div>
+      <h2>Straight answers.</h2>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How fast can this go live?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Usually within 14 days once we have the access and information we need from the onboarding audit. The build covers the automation sequences, funnel, and ad campaign setup. Day 14 is launch. Day 30 is your first results review.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need a new website?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Not always. In many cases we build the funnel around what you already have. The audit is where we determine what needs to be built versus what we can work with. We never recommend spending on things that aren't necessary.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is this just ads?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">No. Ads are one part of the system. The other part — arguably the more important part — is the automated follow-up that makes sure leads actually become booked patients. Running ads without fixing the follow-up is like filling a leaking bucket. We fix the bucket first.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What makes this different from every other agency?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Most agencies optimise for leads. We optimise for seated patients. Every decision — ad creative, targeting, follow-up timing, sequence length — is measured against one number: how many patients actually walked through your door. We report in plain English, not dashboards. And we understand the difference between a lead, a booked consult, a show, and a sale. Most agencies don't.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Will this work for my location?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">That depends on your offer, market, and current lead handling. The free audit is where we look at your specific situation and tell you honestly whether we're the right fit — and where your biggest opportunity is right now.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What does it cost?
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">A one-time system build fee of $200–$300 covers the full setup — automation sequences, funnel, and ad campaign creation. After that, you pay $75–$100 per booked qualified consultation delivered. No monthly retainer. No payment for leads that don't confirm appointments. You pay when we deliver a patient who has confirmed they're coming in.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="audit">
+  <div class="final-cta-inner fade-up">
+    <div class="section-label">Get Started</div>
+    <h2>If your calendar has gaps, <em>fix the leak.</em></h2>
+    <p class="lead">Book a free 20-minute Lead-to-Patient Audit. We'll look at your current lead flow, identify where patients are dropping off, and tell you honestly whether we're the right fit — and what fixing it would mean for your revenue.</p>
+    <div class="cta-stack">
+      <a href="#" class="btn-primary" style="font-size: 1.05rem; padding: 18px 40px;">Get My Free Lead-to-Patient Audit <span class="arrow">→</span></a>
+      <span class="form-note">No pitch deck. No proposal document. A straight 20-minute conversation about your clinic.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo">Patient<span>Flow</span></div>
+  <span>Built for owner-operated med spas and aesthetic clinics in the US.</span>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up, .process-step').forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
